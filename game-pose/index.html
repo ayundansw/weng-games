@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pose Battle - Weng-Games</title>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../index.html" class="btn-back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Kembali ke Arena
+    </a>
+
+    <div class="game-container">
+        <video id="input_video" style="display:none;"></video>
+        <canvas id="output_canvas"></canvas>
+
+        <div id="poseTargetUI" class="pose-target-container">
+            <div class="pose-silhouette" id="poseSilhouette"></div>
+            <div id="poseName" style="color: white; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; background: rgba(0,0,0,0.5); padding: 5px 15px; border-radius: 10px;">TIRU POSE INI!</div>
+        </div>
+
+        <div id="gameHUD" class="hidden">
+            <div class="hud-top">
+                <div class="p-info p2-theme">P2: <span id="hudNameP2">...</span></div>
+                <div class="center-status">
+                    <div id="roundCount">BABAK 1/4</div>
+                    <div id="timerDisplay">0</div>
+                </div>
+                <div class="p-info p1-theme">P1: <span id="hudNameP1">...</span></div>
+            </div>
+            
+            <div id="modeBanner">SIAP?</div>
+
+            <div class="score-footer">
+                <div class="score-card p2-card">
+                    <span class="score-label">SKOR P2 (TANGAN KIRI)</span>
+                    <span id="scoreP2">0</span>
+                </div>
+                <div class="score-card p1-card">
+                    <span class="score-label">SKOR P1 (TANGAN KANAN)</span>
+                    <span id="scoreP1">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="setupModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="brand-logo">W</div>
+            <h2 style="font-size: 2rem; font-weight: 900; margin-bottom: 10px;">Pose Battle Arena</h2>
+            <p style="color: #64748B; font-weight: 600; margin-bottom: 30px;">Setiap pemain hanya boleh menggunakan 1 tangan! Bersiaplah untuk berebut.</p>
+            
+            <div class="input-grid">
+                <div class="field">
+                    <label>Pemain Kiri (P2)</label>
+                    <input type="text" id="inputP2" placeholder="Nama P2...">
+                </div>
+                <div class="field">
+                    <label>Pemain Kanan (P1)</label>
+                    <input type="text" id="inputP1" placeholder="Nama P1...">
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button id="btnStartBattle" class="btn-main">MULAI BERTANDING</button>
+                <button onclick="window.location.href='../index.html'" class="btn-alt">KEMBALI</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultModal" class="modal-overlay hidden">
+        <div class="modal-card winner-card">
+            <div class="brand-logo">W</div>
+            <p style="font-weight: 800; color: #64748B; text-transform: uppercase; letter-spacing: 2px;">Hasil Pertandingan</p>
+            <h1 id="winnerAnnounce">PLAYER 1 UNGGUL!</h1>
+            
+            <div class="final-stats">
+                <div class="stat p2-card">
+                    <span id="resNameP2">P2</span>
+                    <h2 id="resScoreP2">0</h2>
+                </div>
+                <div class="vs">VS</div>
+                <div class="stat p1-card">
+                    <span id="resNameP1">P1</span>
+                    <h2 id="resScoreP1">0</h2>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button onclick="location.reload()" class="btn-main">TANDING ULANG</button>
+                <button onclick="window.location.href='../index.html'" class="btn-alt">KEMBALI KE ARENA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

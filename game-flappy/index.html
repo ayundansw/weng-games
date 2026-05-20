@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Flappy - Weng-Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="../index.html" class="btn-back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Keluar Sesi
+    </a>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="startScreen" class="overlay-container">
+        <div class="card-box">
+            <h1 class="game-title">Voice <span>Flappy</span></h1>
+            <p class="game-instruction">Sesi Pemain: <b id="playerNameDisplay" style="color:#0D9488;">Pemain</b></p>
+            <p class="game-instruction">Suara = Naik. Diam = Turun.<br>Kamu punya <b>3 kali kesempatan</b>!</p>
+            
+            <div class="slider-container">
+                <label><b>Setting Sensitivitas Mikrofon:</b></label>
+                <div class="slider-help">
+                    <span>Angka Kecil = Sangat peka (Napas/bisik bisa naik)</span>
+                    <span>Angka Besar = Kurang peka (Harus teriak keras)</span>
+                </div>
+                <input type="range" id="sensSlider" min="5" max="100" value="40">
+                <div class="slider-value-display">Nilai: <span id="sensValue">40</span></div>
+            </div>
+
+            <button id="btnStart" class="btn-action btn-indigo">Izinkan Mikrofon & Main</button>
+        </div>
+    </div>
+
+    <div id="playingUI" class="overlay-container hidden">
+        <div class="top-bar">
+            <div class="player-info">Pemain: <span id="uiPlayerName">Guest</span> | Nyawa: <span id="uiLives">3</span> ❤️</div>
+            <div class="score-display">Skor: <span id="currentScore">0</span></div>
+        </div>
+        <div class="mic-indicator">
+            Volume Suaramu: <div id="volumeBar"><div id="volumeFill"></div></div>
+        </div>
+    </div>
+
+    <div id="gameOverScreen" class="overlay-container hidden">
+        <div class="card-box">
+            <h1 class="game-over-title" id="goTitle">YAAAH NABRAK!</h1>
+            <p class="game-instruction" id="goSub">Sisa kesempatanmu: 2</p>
+            <div class="final-score-box">
+                Skor Saat Ini: <br><span id="finalScore">0</span>
+            </div>
+            <div class="btn-group">
+                <button id="btnContinue" class="btn-action btn-teal">Lanjut Main (Sisa Nyawa)</button>
+                <button id="btnReturnMenu" class="btn-action btn-indigo hidden" onclick="window.location.href='../index.html'">Kembali ke Menu Utama</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

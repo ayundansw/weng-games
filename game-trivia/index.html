@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Trivia - Weng-Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <a href="../index.html" class="btn-back-global">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Keluar Sesi
+    </a>
+
+    <div id="startScreen" class="overlay-container">
+        <div class="card-box">
+            <h1 class="game-title">Time <span>Trivia</span></h1>
+            <p class="game-instruction">Sesi Pemain: <b id="playerNameDisplay" style="color:#F59E0B;">Pemain</b></p>
+            <p class="game-instruction">
+                Jawab pertanyaan secepat mungkin! Makin tinggi levelmu, waktu menjawab akan makin singkat.<br>
+                Kamu memiliki <b>3 Nyawa (Kesempatan Salah)</b>.
+            </p>
+            <button id="btnStart" class="btn-action btn-amber">Mulai Kuis!</button>
+        </div>
+    </div>
+
+    <div id="playingUI" class="hidden main-layout">
+        
+        <div class="header-info">
+            <div class="stat-badge">Pemain: <strong id="uiPlayerName">Guest</strong></div>
+            <div class="stat-badge">Nyawa: <strong id="uiLives">3</strong> ❤️</div>
+            <div class="stat-badge">Level: <strong id="uiLevel">1</strong></div>
+            <div class="stat-badge score-badge">Skor: <strong id="currentScore">0</strong></div>
+        </div>
+
+        <div class="timer-container">
+            <div class="timer-text" id="timerText">15.0s</div>
+            <div class="timer-bar-bg">
+                <div class="timer-bar-fill" id="timerFill"></div>
+            </div>
+        </div>
+
+        <div class="quiz-container">
+            <h2 class="question-text" id="questionText">Memuat pertanyaan...</h2>
+            
+            <div class="options-grid">
+                <button class="option-btn" data-opt="a">
+                    <span class="opt-letter">A</span>
+                    <span class="opt-text" id="optA">Pilihan A</span>
+                </button>
+                <button class="option-btn" data-opt="b">
+                    <span class="opt-letter">B</span>
+                    <span class="opt-text" id="optB">Pilihan B</span>
+                </button>
+                <button class="option-btn" data-opt="c">
+                    <span class="opt-letter">C</span>
+                    <span class="opt-text" id="optC">Pilihan C</span>
+                </button>
+                <button class="option-btn" data-opt="d">
+                    <span class="opt-letter">D</span>
+                    <span class="opt-text" id="optD">Pilihan D</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="gameOverScreen" class="overlay-container hidden">
+        <div class="card-box">
+            <h1 class="game-over-title" id="goTitle">GAME OVER!</h1>
+            <p class="game-instruction" id="goSub">Otakmu butuh istirahat.</p>
+            <div class="final-score-box">
+                Skor Akhir: <br><span id="finalScore">0</span>
+            </div>
+            <div class="btn-group">
+                <button id="btnRestart" class="btn-action btn-amber">Uji Lagi Wawasanmu</button>
+                <button class="btn-action btn-outline" onclick="window.location.href='../index.html'">Kembali ke Menu Utama</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

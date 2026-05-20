@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weng-Games</title>
+    <meta name="description" content="Arena mini-game seru untuk pelajar! Voice Flappy, Maze Chase, Time Trivia, Copycat Pose.">
+
+    <!-- Fonts: Clash Display + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <!-- ===================== UNIFIED GAME HUB ===================== -->
+    <header class="hero">
+        <!-- Floating decorative blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+
+        <nav class="navbar">
+            <h1 class="logo-text">Welcome to WENG-GAMES</h1>
+        </nav>
+
+        <div class="main-content-overlay">
+            <section class="section-games">                
+                <div class="games-grid">
+
+                    <!-- Card 1: Voice Flappy -->
+                    <div class="gcard gcard--pink">
+                        <div class="gcard-pill">Mikrofon</div>
+                        <div class="gcard-top">
+                            <div class="gcard-num">01</div>
+                            <div class="gcard-art art-flappy"></div>
+                        </div>
+                        <div class="gcard-body">
+                            <h3>Voice Flappy</h3>
+                            <p>Gunakan suaramu sebagai kontrol. Makin keras teriakmu, makin tinggi karaktermu terbang.</p>
+                        </div>
+                        <a href="game-flappy/" class="gcard-btn" data-game="Voice Flappy">
+                            Mainkan Sekarang
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+
+                        <!-- Inline Leaderboard -->
+                        <div class="inline-lb">
+                            <div class="ilb-header">TOP SCORES</div>
+                            <ul class="ilb-list" id="lb-flappy"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Maze Chase -->
+                    <div class="gcard gcard--indigo">
+                        <div class="gcard-pill">Keyboard</div>
+                        <div class="gcard-top">
+                            <div class="gcard-num">02</div>
+                            <div class="gcard-art art-maze"></div>
+                        </div>
+                        <div class="gcard-body">
+                            <h3>Maze Chase</h3>
+                            <p>Temukan jalur untuk menyelesaikan labirin, jangan sampai tertangkap monsternya!!</p>
+                        </div>
+                        <a href="game-maze/" class="gcard-btn" data-game="Maze Chase">
+                            Mainkan Sekarang
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+
+                        <div class="inline-lb">
+                            <div class="ilb-header">TOP SCORES</div>
+                            <ul class="ilb-list" id="lb-maze"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Time Trivia -->
+                    <div class="gcard gcard--amber">
+                        <div class="gcard-pill">Otak + Speed</div>
+                        <div class="gcard-top">
+                            <div class="gcard-num">03</div>
+                            <div class="gcard-art art-trivia"></div>
+                        </div>
+                        <div class="gcard-body">
+                            <h3>Time Trivia</h3>
+                            <p>Jawab kuis teknologi &amp; pengetahuan umum dengan tepat dan cepat. </p>
+                        </div>
+                        <a href="game-trivia/" class="gcard-btn" data-game="Time Trivia">
+                            Mainkan Sekarang
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+
+                        <div class="inline-lb">
+                            <div class="ilb-header">TOP SCORES</div>
+                            <ul class="ilb-list" id="lb-trivia"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Copycat Pose -->
+                    <div class="gcard gcard--teal">
+                        <div class="gcard-pill">Kamera PvP</div>
+                        <div class="gcard-top">
+                            <div class="gcard-num">04</div>
+                            <div class="gcard-art art-pose"></div>
+                        </div>
+                        <div class="gcard-body">
+                            <h3>Copycat Pose</h3>
+                            <p>Tiru pose target seakurat mungkin di depan kamera. Bersaing dengan teman sebelahmu</p>
+                        </div>
+                        <a href="game-pose/" class="gcard-btn" data-game="Copycat Pose">
+                            Mainkan Sekarang
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+
+                        <div class="inline-lb">
+                            <div class="ilb-header">TOP SCORES</div>
+                            <ul class="ilb-list" id="lb-pose"></ul>
+                        </div>
+                    </div>
+
+                </div><!-- /games-grid -->
+            </section>
+        </div>
+    </header>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+        <span>Ay | Hasil begadang satu malam | All rights reserve</span>
+    </footer>
+
+    <!-- ===================== MODAL INPUT NAMA ===================== -->
+    <div class="modal-overlay" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <div class="modal-icon" id="modal-game-icon"></div>
+            <h2 id="modal-title">Siapa kamu?</h2>
+            <p id="modal-game-name">Masukkan namamu sebelum masuk ke arena.</p>
+            <div id="pvp-inputs" style="display: none; gap: 0.5rem; flex-direction: column; margin-bottom: 1.2rem;">
+                <input type="text" id="nameInputP1" class="modal-input" placeholder="Nama Pemain 1 (Kanan)..." maxlength="24" autocomplete="off" spellcheck="false" style="margin-bottom: 0;">
+                <input type="text" id="nameInputP2" class="modal-input" placeholder="Nama Pemain 2 (Kiri)..." maxlength="24" autocomplete="off" spellcheck="false" style="margin-bottom: 0;">
+            </div>
+            <input type="text" id="nameInput" class="modal-input" placeholder="Nama kamu..." maxlength="24" autocomplete="off" spellcheck="false">
+            <div class="modal-actions">
+                <button class="modal-cancel" id="modalCancel">Batal</button>
+                <button class="modal-go" id="modalGo">Gas!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Chase - Weng-Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="startScreen" class="overlay-container">
+        <div class="card-box">
+            <h1 class="game-title">Maze <span>Chase</span></h1>
+            <p class="game-instruction">Sesi Pemain: <b id="playerNameDisplay" style="color:#6366F1;">Pemain</b></p>
+            <p class="game-instruction">
+                Gunakan panah <b>Keyboard (WASD/Arrows)</b> untuk bergerak.<br>
+                Capai kotak <span style="color:#F59E0B; font-weight:bold;">Kuning (Exit)</span> sebelum <span style="color:#EF4444; font-weight:bold;">Monster Merah</span> menangkapmu!
+            </p>
+            <button id="btnStart" class="btn-action btn-indigo">Mulai Berlari!</button>
+            <a href="../index.html" class="btn-back-start">Kembali ke Menu</a>
+        </div>
+    </div>
+
+    <div id="playingUI" class="hidden layout-wrapper">
+        
+        <div class="side-panel">
+            <a href="../index.html" class="btn-back-side">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Keluar Sesi
+            </a>
+
+            <div class="panel-header">
+                <h2>Maze <span>Chase</span></h2>
+            </div>
+
+            <div class="player-info-box">
+                <div class="info-row"><span>Pemain:</span> <strong id="uiPlayerName">Guest</strong></div>
+                <div class="info-row"><span>Nyawa:</span> <strong><span id="uiLives">3</span> ❤️</strong></div>
+                <div class="info-row"><span>Level:</span> <strong><span id="uiLevel">1</span></strong></div>
+            </div>
+
+            <div class="score-display">
+                <p>Skor Saat Ini</p>
+                <span id="currentScore">0</span>
+            </div>
+            
+            <div id="countdownBox" class="countdown-box">
+                MONSTER DIKUNCI<br><span id="countdownTimer" style="font-size: 2rem;">5</span>s
+            </div>
+
+            <p class="side-hint">Gunakan <b>WASD</b> atau <b>Panah Keyboard</b> untuk bergerak ke arah Pintu Keluar (Kotak Kuning).</p>
+        </div>
+
+        <div id="canvasArea" class="canvas-area">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+    </div>
+
+    <div id="gameOverScreen" class="overlay-container hidden">
+        <div class="card-box">
+            <h1 class="game-over-title" id="goTitle">KETANGKAP!</h1>
+            <p class="game-instruction" id="goSub">Sisa kesempatanmu: 2</p>
+            <div class="final-score-box">
+                Skor Saat Ini: <br><span id="finalScore">0</span>
+            </div>
+            <div class="btn-group">
+                <button id="btnContinue" class="btn-action btn-indigo">Lanjut Main (Sisa Nyawa)</button>
+                <button id="btnReturnMenu" class="btn-action btn-red hidden" onclick="window.location.href='../index.html'">Kembali ke Menu Utama</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
